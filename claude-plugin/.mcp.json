@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "agent-socket": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/mcp.js"
+      ],
+      "env": {
+        "AGENT_SOCKET_DIR": "${AGENT_SOCKET_DIR:-}"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "agent-socket",
+  "version": "0.1.0",
+  "description": "Message pi and other Claude Code sessions on this Mac over Unix domain sockets (agent_list, agent_send, agent_inbox, agent_wait).",
+  "author": {
+    "name": "lmk"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "pi",
+    "sockets",
+    "mcp"
+  ]
+}

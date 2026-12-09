@@ -1,0 +1,14 @@
+{
+  "name": "agent-socket",
+  "owner": {
+    "name": "lmk"
+  },
+  "description": "Local marketplace for the agent-socket Claude Code plugin",
+  "plugins": [
+    {
+      "name": "agent-socket",
+      "source": "./claude-plugin",
+      "description": "Message pi and other Claude Code sessions on this Mac over Unix domain sockets."
+    }
+  ]
+}
