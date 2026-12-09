@@ -7,6 +7,8 @@ can list the others and send them text.
 
 ## How it works
 
+![How agent-socket works: agents register in ~/.agent-socket/, a sender resolves the target, connects straight to its socket, sends one JSON line, gets an ack, and the message is delivered as a peer message](assets/how-it-works.svg)
+
 - **Registry:** `${AGENT_SOCKET_DIR:-~/.agent-socket}` (mode 0700). Each live agent has
   a socket `<id>.sock` (0600) and a card `<id>.json`:
   `{v, id, name, kind, cwd, pid, host_pid, started, sock}`. `kind` is `pi`, `pi-worker`
