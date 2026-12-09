@@ -47,7 +47,7 @@ Clone the repo and build it first; both installs load the built files, which are
 committed. Below, `/path/to/agent-socket` stands for your clone.
 
 ```sh
-git clone <repo-url> /path/to/agent-socket
+git clone https://github.com/laminko/agent-socket.git /path/to/agent-socket
 cd /path/to/agent-socket
 pnpm install && pnpm build
 ```
