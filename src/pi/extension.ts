@@ -26,7 +26,8 @@ export default function agentSocket(pi: PiAPI): void {
 	const deliver = (msg: WireMsg): void => {
 		pi.sendMessage(
 			{ customType: CUSTOM_TYPE, content: frame(msg), display: true, details: { msg } },
-			{ deliverAs: "followUp", triggerTurn: true },
+			// steer: a busy session sees it after the current tool calls, not after the whole run.
+			{ deliverAs: "steer", triggerTurn: true },
 		);
 	};
 
