@@ -25,10 +25,11 @@ can list the others and send them text.
 - **Delivery:** both sides show the same framed text, which names the sender and says
   the message is NOT from the user:
   - **pi:** a custom message (`customType: "agent-socket"`) sent with
-    `deliverAs: "followUp", triggerTurn: true`, so an idle pi session starts a turn.
-    Never a user message.
+    `deliverAs: "steer", triggerTurn: true`, so an idle pi session starts a turn and
+    a busy one sees the message after its current tool calls. Never a user message.
   - **Claude Code:** the MCP server spools the message to `<id>.inbox/`. The
-    `UserPromptSubmit` and `PostToolUse` hooks add it as `additionalContext`. The `Stop`
+    `UserPromptSubmit` and `PostToolUse` hooks add it as `additionalContext`. Each hook
+    runs `hooks/run-hook.sh`, which starts Node only when an inbox holds a message. The `Stop`
     hook blocks the stop (`decision: "block"`) when new messages are waiting, unless
     `stop_hook_active` is set. The `agent_inbox` and `agent_wait` tools read it on demand.
 

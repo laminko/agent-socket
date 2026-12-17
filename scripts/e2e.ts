@@ -111,7 +111,7 @@ try {
 	assert.match(ups.hookSpecificOutput.additionalContext, /ping from pi/);
 	assert.equal(hook({ hook_event_name: "PostToolUse", session_id: "e2e" }), "", "each message is delivered once");
 
-	// claude -> pi, delivered as a followUp custom message that triggers a turn
+	// claude -> pi, delivered as a steer custom message that triggers a turn
 	const back = await callA("agent_send", { to: "e2e-pi", text: "pong from claude", reply_to: ping });
 	assert.equal(back.isError, false, back.text);
 	assert.match(back.text, /delivered to e2e-pi \(pi-worker/);
@@ -122,7 +122,7 @@ try {
 	assert.match(gm.content, /Message from peer agent `e2e-claude` \(`claude`/);
 	assert.match(gm.content, new RegExp(`in reply to msg \`${ping}\``));
 	assert.match(gm.content, /pong from claude/);
-	assert.deepEqual(got.options, { deliverAs: "followUp", triggerTurn: true });
+	assert.deepEqual(got.options, { deliverAs: "steer", triggerTurn: true });
 
 	// Stop hook: respects stop_hook_active, blocks only on new messages
 	await callB("tool", "agent_send", { to: "e2e-claude", text: "second" });
